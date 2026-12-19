@@ -4,6 +4,19 @@ Add the URLs you care about and it checks them on a schedule. When one goes down
 
 Several teams can use one deployment. Each signs up separately and only ever sees its own monitors.
 
+![Dashboard](docs/1-dashboard.jpg)
+
+<details>
+<summary>More screenshots</summary>
+
+![Monitor detail](docs/2-monitor-detail.jpg)
+
+The public status page, no login needed:
+
+![Status page](docs/3-public-status-page.jpg)
+
+</details>
+
 ## Running it
 
 You need Docker.

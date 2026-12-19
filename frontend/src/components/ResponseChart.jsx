@@ -1,6 +1,6 @@
 const WIDTH = 640;
 const HEIGHT = 180;
-const PAD = { top: 12, right: 12, bottom: 24, left: 48 };
+const PAD = { top: 12, right: 12, bottom: 24, left: 64 };
 
 // Line chart of response times, oldest on the left. Failed checks are drawn as red dots.
 export default function ResponseChart({ checks }) {
