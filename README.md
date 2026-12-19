@@ -1,33 +1,9 @@
-# Multi-Tenant SaaS API
+# multitenant-saas-api
 
-A production-style Spring Boot API that serves many isolated tenants (organisations) from one deployment, built around security, API design and measured performance.
+Still building this one.
 
-> Status: in progress.
+A single Spring Boot API that several companies (tenants) share, where each one only ever sees its own data. Login goes through Keycloak, and the tenant comes from the JWT, so nobody can ask for another tenant's records by changing an id in the URL.
 
-## Architecture (planned)
+Other things I want to get right here: Redis caching and per-tenant rate limits, search with Elasticsearch, file uploads to S3 (LocalStack locally), and a few report jobs with Spring Batch. I'll load test it with k6 and put the before/after numbers in this README.
 
-```
- client ──▶ Keycloak (OAuth2 / OIDC) ──JWT──▶ ┌──────────────────────────┐
-                                               │  multitenant-saas-api    │
-                                               │  Spring Security + RBAC  │
-                                               │  tenant resolution       │
-                                               └─┬───────┬───────┬──────┬─┘
-                                                 ▼       ▼       ▼      ▼
-                                           PostgreSQL  Redis  Elastic-  S3
-                                           (per-tenant (cache, search  (files,
-                                            isolation) rate    index   LocalStack)
-                                                       limits)
-```
-
-## Key engineering problems
-
-- **Multi-tenancy**: tenant resolved from the JWT, data isolation enforced on every query
-- **Security**: OAuth2 resource server, role-based access control, method-level authorisation
-- **Performance**: Redis caching and per-tenant rate limiting, load-tested with k6 (before/after numbers here)
-- **Search**: full-text search with Elasticsearch
-- **Batch**: scheduled tenant reports with Spring Batch
-- **API design**: versioning, pagination, RFC 7807 error responses, OpenAPI docs
-
-## Stack
-
-Java 21 · Spring Boot 3 · Spring Security · Keycloak · PostgreSQL · Flyway · Redis · Elasticsearch · Spring Batch · AWS S3 (LocalStack) · OpenAPI · Docker Compose · JUnit 5 · Testcontainers · k6 · GitHub Actions
+Planned stack: Java 21, Spring Boot 3, Spring Security, Keycloak, Postgres, Flyway, Redis, Elasticsearch, Docker Compose, Testcontainers.
