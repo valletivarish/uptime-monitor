@@ -1,9 +1,11 @@
-# multitenant-saas-api
+# uptime-monitor
 
 Still building this one.
 
-A single Spring Boot API that several companies (tenants) share, where each one only ever sees its own data. Login goes through Keycloak, and the tenant comes from the JWT, so nobody can ask for another tenant's records by changing an id in the URL.
+Add the URLs you care about, and it checks them every minute or so. When one goes down you get a message on Telegram, Slack or email, and another when it's back up. Each team also gets a public status page they can share with their users.
 
-Other things I want to get right here: Redis caching and per-tenant rate limits, search with Elasticsearch, file uploads to S3 (LocalStack locally), and a few report jobs with Spring Batch. I'll load test it with k6 and put the before/after numbers in this README.
+It's multi-tenant: teams sign in through Keycloak and only ever see their own monitors. The checks run on Java 21 virtual threads, so a few thousand of them don't need a few thousand OS threads. Redis handles rate limits and keeps alerts from firing on every single failed check.
 
-Planned stack: Java 21, Spring Boot 3, Spring Security, Keycloak, Postgres, Flyway, Redis, Elasticsearch, Docker Compose, Testcontainers.
+I'll host a live instance and link a status page here once it's running, along with k6 numbers for how many checks one instance handles.
+
+Planned stack: Java 21, Spring Boot 3, Spring Security, Keycloak, Postgres, Flyway, Redis, Docker Compose, Testcontainers, GitHub Actions.
